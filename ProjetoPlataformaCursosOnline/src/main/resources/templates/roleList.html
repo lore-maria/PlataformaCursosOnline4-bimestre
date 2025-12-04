@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Perfis</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div th:replace="fragments/barraNavegacao :: navbar"></div>
+
+<h2 class="titulo-pagina">Perfis (Roles)</h2>
+
+<div class="container">
+
+    <div th:if="${param.erro}">
+        <div class="msg-erro">
+            ❌ Não é possível excluir este perfil, pois ele está sendo usado por algum usuário.
+        </div>
+    </div>
+
+    <div th:if="${param.sucesso}">
+        <div class="msg-sucesso">
+            ✔ Perfil excluído com sucesso!
+        </div>
+    </div>
+
+
+    <form th:action="@{/roles/save}" th:object="${role}" method="post" class="form-inline">
+
+        <input type="hidden" th:field="*{id}">
+
+        <input class="input-text"
+               th:field="*{nome}"
+               placeholder="ROLE_ADMIN, ROLE_PROFESSOR"
+               required>
+
+        <button class="btn btn-primary" type="submit">Salvar</button>
+    </form>
+
+    <table class="tabela">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="r : ${roles}">
+                <td th:text="${r.id}"></td>
+                <td th:text="${r.nome}"></td>
+
+                <td>
+                    <a class="btn btn-editar"
+                       th:href="@{|/roles/edit/${r.id}|}">Editar</a>
+
+                    <a class="btn btn-excluir"
+                       th:href="@{|/roles/delete/${r.id}|}"
+                       onclick="return confirm('Excluir este perfil?')">Excluir</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Cadastro de Usuário</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div th:replace="fragments/barraNavegacao :: navbar"></div>
+
+<h2 class="titulo-pagina" 
+    th:text="${usuario.id} != null ? 'Editar Usuário' : 'Novo Usuário'"></h2>
+
+<div class="form-container">
+
+    <form th:action="@{/usuarios/save}" th:object="${usuario}" method="post">
+
+        <input type="hidden" th:field="*{id}">
+
+        <label>Nome:</label>
+        <input class="input-text" th:field="*{nome}" required>
+
+        <label>Login:</label>
+        <input class="input-text" th:field="*{login}" required>
+
+        <label>Senha:</label>
+        <input class="input-text" th:field="*{senha}" type="password">
+
+        <label>Email:</label>
+        <input class="input-text" th:field="*{email}">
+
+        <label>Matrícula:</label>
+        <input class="input-text" th:field="*{matricula}" required>
+
+        <label>Nascimento:</label>
+        <input class="input-text" th:field="*{nascimento}" type="date">
+
+        <label>Perfis:</label>
+        <div class="checkbox-container" th:each="r : ${roles}">
+            <label>
+                <input type="checkbox" name="roleIds" th:value="${r.id}"
+                       th:checked="${usuario.roles != null} ? ${#lists.contains(usuario.roles,r)} : false">
+                <span th:text="${r.nome}"></span>
+            </label>
+        </div>
+
+        <button class="btn btn-primary" type="submit">Salvar</button>
+    </form>
+</div>
+
+</body>
+</html>

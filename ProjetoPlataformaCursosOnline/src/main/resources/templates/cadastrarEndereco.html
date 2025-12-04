@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+	<link rel="stylesheet" th:href="@{/css/style.css}">
+	<title>Cadastrar Endereço</title>
+</head>
+<body>
+  <div th:insert="fragments/barraNavegacao :: navbar"></div>
+
+  <h1 th:text="${endereco.id==null} ? 'Novo Endereço' : 'Editar Endereço'"></h1>
+
+  <form th:action="@{/endereco/save}" th:object="${endereco}" method="post">
+    <input type="hidden" th:field="*{id}"/>
+
+    <label>Rua:</label><input type="text" th:field="*{rua}" required/><br/>
+    <label>Número:</label><input type="text" th:field="*{numero}" /><br/>
+    <label>Complemento:</label><input type="text" th:field="*{complemento}" /><br/>
+    <label>Cidade:</label><input type="text" th:field="*{cidade}" required/><br/>
+    <label>Estado:</label><input type="text" th:field="*{estado}" required/><br/>
+    <label>CEP:</label><input type="text" th:field="*{cep}" required/><br/>
+
+    <button type="submit">Salvar</button>
+    <a href="/endereco/list">Cancelar</a>
+  </form>
+</body>
+</html>

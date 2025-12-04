@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+  <title>Cadastrar Aluno</title>
+</head>
+<body>
+  <div th:insert="fragments/barraNavegacao :: navbar"></div>
+
+  <h1 th:text="${aluno.id==null} ? 'Novo Aluno' : 'Editar Aluno'"></h1>
+
+  <form th:action="@{/aluno/save}" th:object="${aluno}" method="post">
+    <input type="hidden" th:field="*{id}"/>
+    <label>Nome:</label>
+    <input type="text" th:field="*{nome}" required/>
+    <br/>
+    <label>Email:</label>
+    <input type="email" th:field="*{email}" required/>
+    <br/>
+    <label>Data Cadastro:</label>
+    <input type="date" th:field="*{dataCadastro}"/>
+    <br/>
+    <label>Matrícula:</label>
+    <input type="text" th:field="*{matricula}" required/>
+    <br/>
+
+    <div>
+      <h3>Endereço</h3>
+      <!-- Os campos do Endereco (objeto embutido via OneToOne) -->
+      <label>Rua:</label>
+      <input type="text" th:field="*{endereco.rua}" />
+      <br/>
+      <label>Número:</label>
+      <input type="text" th:field="*{endereco.numero}" />
+      <br/>
+      <label>Complemento:</label>
+      <input type="text" th:field="*{endereco.complemento}" />
+      <br/>
+      <label>Cidade:</label>
+      <input type="text" th:field="*{endereco.cidade}" />
+      <br/>
+      <label>Estado:</label>
+      <input type="text" th:field="*{endereco.estado}" />
+      <br/>
+      <label>CEP:</label>
+      <input type="text" th:field="*{endereco.cep}" />
+      <br/>
+    </div>
+
+    <div>
+      <button type="submit">Salvar</button>
+      <a href="/aluno/list">Cancelar</a>
+    </div>
+  </form>
+</body>
+</html>

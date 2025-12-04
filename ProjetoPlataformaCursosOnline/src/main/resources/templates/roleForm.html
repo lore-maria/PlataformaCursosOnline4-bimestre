@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div th:replace="fragments/barraNavegacao :: navbar"></div>
+
+<h2>Editar Perfil</h2>
+
+<form th:action="@{/roles/save}" th:object="${role}" method="post">
+
+    <input type="hidden" th:field="*{id}" />
+
+    <label>Nome do Perfil:</label>
+    <input type="text" th:field="*{nome}" />
+
+    <button type="submit">Salvar</button>
+</form>
+
+</body>
+</html>
